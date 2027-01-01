@@ -113,7 +113,20 @@ footer{padding:22px clamp(20px,5cqw,56px);display:flex;flex-wrap:wrap;gap:6px 30
 .parado *,.parado *::before{animation-play-state:paused!important}
 @media print{.anim .rv{opacity:1!important;transform:none!important;clip-path:none!important}.cort{display:none!important}}
 @media(prefers-reduced-motion:reduce){.trilho{animation:none!important;width:auto}.trilho ul{flex-wrap:wrap;flex:1;justify-content:center}.trilho ul+ul,.pausa,.pv{display:none!important}*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
+</style><meta name="versao" content="20270101-072605">
+<script>
+/* se o celular guardou uma cópia antiga, busca a versão nova e recarrega uma vez.
+   Troque o content de "versao" a cada mudança publicada. */
+(()=>{if(!/\.github\.io$/.test(location.hostname))return;
+const u=location.pathname+location.search,meu=document.querySelector('meta[name=versao]').content;
+const ver=async()=>{try{
+const t=await(await fetch(u,{cache:'no-store'})).text(),v=(t.match(/name="versao" content="20270101-072605"]+)"/)||[])[1];
+if(!v||v<=meu||sessionStorage.getItem('mk')===v)return;
+sessionStorage.setItem('mk',v);await(await fetch(u,{cache:'reload'})).text();location.reload()}catch(e){}};
+ver();addEventListener('pageshow',e=>e.persisted&&ver());
+document.addEventListener('visibilitychange',()=>document.hidden||ver())})();
+</script>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 24 24"><path d="M12 0C12.8 8 16 11.2 24 12 16 12.8 12.8 16 12 24 11.2 16 8 12.8 0 12 8 11.2 11.2 8 12 0Z"/></symbol></svg>
 <div class="site">
 <nav><div><b>Ana Clara Botelho</b><a href="#sobre">Quem sou eu</a><a href="#universo">Meu universo</a><a href="#publico">Números</a><a href="#marcas">Marcas</a><a href="#valores">Valores</a><a class="btn" href="#contato">Contato</a></div></nav>
